@@ -80,6 +80,34 @@
     .mini h3{font-size:1rem}
     .mini .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
     .mini .tags span{font-size:.7rem;color:var(--orange);background:var(--orange-soft);padding:3px 8px;border-radius:6px}
+    .bc-wrap{display:flex;flex-direction:column;align-items:center}
+    .bcard{width:100%;max-width:420px;aspect-ratio:1.75/1;perspective:1200px;cursor:pointer;outline:none}
+    .bc-inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+    .bcard:hover .bc-inner,.bcard:focus .bc-inner,.bcard.flip .bc-inner{transform:rotateY(180deg)}
+    .bc-face{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px 26px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06)}
+    .bc-front{background:linear-gradient(135deg,#1c1c1f 0%,#121214 100%);display:flex;flex-direction:column}
+    .bc-front::after{content:'';position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,122,26,.35),transparent 70%)}
+    .bc-stripe{position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--orange)}
+    .bc-top{display:flex;align-items:center;gap:10px;font-size:.8rem;color:var(--muted)}
+    .bc-mark{width:34px;height:34px;border-radius:9px;background:var(--orange);color:#111;font-weight:700;display:grid;place-items:center;font-size:1.1rem}
+    .bc-mark.big{width:44px;height:44px;font-size:1.4rem;margin-bottom:12px}
+    .bc-name{margin-top:auto;font-size:1.7rem;font-weight:700;letter-spacing:.3px;line-height:1.1}
+    .bc-role{color:var(--orange);font-size:.95rem;margin-top:2px}
+    .bc-foot{display:flex;justify-content:space-between;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:.68rem;color:var(--muted)}
+    .bc-back{background:var(--orange);color:#141414;transform:rotateY(180deg);display:flex;flex-direction:column}
+    .bc-back .bc-mark{background:#141414;color:var(--orange)}
+    .bc-back ul{list-style:none;font-size:.74rem;line-height:1.75;font-weight:500}
+    .bc-back li::before{content:'▸ '}
+    .bc-url{margin-top:auto;font-size:.75rem;font-weight:500;text-align:right}
+    .bc-hint{font-size:.72rem;color:var(--muted);margin:14px 0 18px}
+    .bc-cv{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.88rem;color:var(--muted)}
+    @media(max-width:480px){
+      .bc-face{padding:18px 20px}
+      .bc-back .bc-mark.big{display:none}
+      .bc-back ul{font-size:.68rem;line-height:1.65}
+      .bc-name{font-size:1.45rem}
+    }
+    @media (prefers-reduced-motion:reduce){.bc-inner{transition:none}}
     .todo{outline:2px dashed #ffd400;outline-offset:4px}
     .timeline{list-style:none;border-left:2px solid var(--line);padding-left:22px}
     .timeline li{position:relative;margin-bottom:24px}
@@ -130,7 +158,7 @@
   <div class="hero-text">
   <div class="tag mono">● Available for freelance · Johor</div>
   <h1>Hi, I'm Nurul Hayat. I build <em>websites, systems</em> and <em>data tools</em> that actually get used.</h1>
-  <p>Full-stack developer with 6+ years across web systems, GIS and data. First-class Computer Science graduate from UPM and Microsoft-certified Power BI Data Analyst. I build web portals, connect databases, map things with ArcGIS, and turn messy data into dashboards.</p>
+  <p>Full-stack developer with 7 years across web systems, GIS and data. First-class Computer Science graduate from UPM and Microsoft-certified Power BI Data Analyst. I build web portals, connect databases, map things with ArcGIS, turn messy data into dashboards, and design custom freebies for events.</p>
   <div class="btns">
     <a class="btn primary" href="#contact">Let's talk</a>
     <a class="btn" href="#work">See my work</a>
@@ -169,16 +197,22 @@
     <h2>Projects</h2>
     <div class="grid g2">
       <div class="card project">
-        <div class="thumb mono">[ screenshot goes here ]</div>
+        <div class="ico">📸</div>
         <h3>Event Photobooth Web App</h3>
         <p>A browser-based photobooth built for a Grand Prix watching party. Guests choose a single shot, a 3-photo strip or a 4-photo grid, and the app outputs print-ready 4R images (1200×1800 px at 300 DPI), with strips laid out two per sheet.</p>
         <div class="tags"><span>HTML</span><span>JavaScript</span><span>Canvas</span><span>Camera API</span></div>
       </div>
       <div class="card project">
-        <div class="thumb mono">[ screenshot goes here ]</div>
+        <div class="ico">🛰</div>
         <h3>Land Use &amp; Land Cover Change Web GIS</h3>
         <p>My final-year project: a web-based system on ArcGIS Server that shows how land use changed over time. It uses processed Landsat 5, 7 and 8 satellite imagery, so users can compare land cover across years on an interactive map.</p>
         <div class="tags"><span>ArcGIS Server</span><span>QGIS</span><span>Landsat imagery</span><span>Web GIS</span></div>
+      </div>
+      <div class="card project">
+        <div class="ico">🎁</div>
+        <h3>Custom Event Freebies</h3>
+        <p>Freebies and door gifts I design for concerts, fan events and celebrations, each made to match the event's theme so guests get something they want to keep.</p>
+        <div class="tags"><span>Graphic design</span><span>Concert freebies</span><span>Door gifts</span></div>
       </div>
     </div>
 
@@ -202,10 +236,10 @@
     <div class="eyebrow mono">Tools I use</div>
     <h2>Tech stack</h2>
     <div class="stack-group"><h4>Front-end</h4><div class="stack">
-      <span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Angular</span><span class="chip">Kendo UI</span>
+      <span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Angular</span><span class="chip">Kendo UI</span><span class="chip">Canvas &amp; Camera API</span>
     </div></div>
     <div class="stack-group"><h4>Back-end</h4><div class="stack">
-      <span class="chip">Node.js</span><span class="chip">.NET / C#</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">REST APIs</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C++</span>
+      <span class="chip">Node.js</span><span class="chip">.NET / C#</span><span class="chip">Prisma ORM</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">REST APIs</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C++</span>
     </div></div>
     <div class="stack-group"><h4>Data &amp; analytics</h4><div class="stack">
       <span class="chip">SQL</span><span class="chip">MySQL / MariaDB</span><span class="chip">PostgreSQL</span><span class="chip">Oracle</span><span class="chip">Power BI (DAX)</span><span class="chip">R / Shiny</span><span class="chip">RapidMiner</span>
@@ -214,7 +248,7 @@
       <span class="chip">ArcGIS Enterprise / Server</span><span class="chip">ArcMap</span><span class="chip">QGIS</span><span class="chip">ENVI</span><span class="chip">Satellite image processing</span>
     </div></div>
     <div class="stack-group"><h4>Tools</h4><div class="stack">
-      <span class="chip">Git</span><span class="chip">Docker</span><span class="chip">XAMPP</span><span class="chip">VS Code</span><span class="chip">PyCharm</span><span class="chip">DataGrip</span>
+      <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Docker</span><span class="chip">XAMPP</span><span class="chip">Apache</span><span class="chip">phpMyAdmin</span><span class="chip">PowerShell</span><span class="chip">VS Code</span><span class="chip">PyCharm</span><span class="chip">DataGrip</span><span class="chip">Claude Code</span>
     </div></div>
   </div>
 </section>
@@ -252,7 +286,7 @@
     </div>
     <ul class="facts">
       <li><span>Based in</span><span>Johor, Malaysia</span></li>
-      <li><span>Experience</span><span>6+ years (since 2019)</span></li>
+      <li><span>Experience</span><span>7 years (since 2019)</span></li>
       <li><span>Education</span><span>BSc Computer Science, UPM (2019)</span></li>
       <li><span>Meetups</span><span>After office hours &amp; weekends</span></li>
       <li><span>Languages</span><span>Malay, English</span></li>
@@ -269,19 +303,48 @@
       <div class="btns">
         <a class="btn primary js-mail" data-subject="Project enquiry" href="#contact">Email me</a>
       </div>
-      <p class="mono email-line" style="margin:16px 0 0;font-size:.9rem"></p>
-      <div class="socials">
+      <div class="socials" style="margin-top:24px">
         <a href="https://my.linkedin.com/in/nurul-hayat-995233110/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/hayate-san" target="_blank" rel="noopener">GitHub</a>
         <a href="https://gitlab.com/hayate-san" target="_blank" rel="noopener">GitLab</a>
         <a href="https://www.youtube.com/channel/UCbw15TYu2aIJEKMvAtoZxUA" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
-    <div class="qr">
-      <div class="ico" style="margin:0 auto 12px;width:56px;height:56px;border-radius:14px;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;font-size:1.6rem">📄</div>
-      <b>Need my full CV?</b>
-      <p>For privacy, I share it on request. Email me and I'll send it over.</p>
-      <a class="btn js-mail" data-subject="CV request" href="#contact" style="display:inline-block;margin-top:14px">Request CV</a>
+    <div class="bc-wrap">
+      <div class="bcard" tabindex="0" aria-label="Business card. Hover or tap to flip.">
+        <div class="bc-inner">
+          <div class="bc-face bc-front">
+            <div class="bc-stripe"></div>
+            <div class="bc-top">
+              <div class="bc-mark">H</div>
+              <span class="mono">hayate-san</span>
+            </div>
+            <div class="bc-name">Nurul Hayat</div>
+            <div class="bc-role">Full-Stack Developer</div>
+            <div class="bc-foot mono">
+              <span>Web · GIS · Data · Event freebies</span>
+              <span>Johor, MY</span>
+            </div>
+          </div>
+          <div class="bc-face bc-back">
+            <div class="bc-mark big">H</div>
+            <ul class="mono">
+              <li>Website development &amp; maintenance</li>
+              <li>ArcGIS / GIS programming</li>
+              <li>Database integration</li>
+              <li>Data analytics &amp; Power BI</li>
+              <li>Bug fixing</li>
+              <li>Custom event freebies</li>
+            </ul>
+            <div class="bc-url mono">hayate-san.github.io</div>
+          </div>
+        </div>
+      </div>
+      <p class="bc-hint mono">↻ hover or tap to flip</p>
+      <div class="bc-cv">
+        <span>Need my full CV? I share it on request.</span>
+        <a class="btn js-mail" data-subject="CV request" href="#contact">Request CV</a>
+      </div>
     </div>
   </div>
 </section>
@@ -295,13 +358,13 @@
 
 <script>
   document.getElementById('y').textContent=new Date().getFullYear();
+  document.querySelectorAll('.bcard').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('flip')});});
   // Email is assembled in the browser so simple spam bots can't scrape it from the HTML.
   (function(){
     var u='nurulhayathamdan', d='gmail'+'.'+'com', e=u+'@'+d;
     document.querySelectorAll('.js-mail').forEach(function(a){
       a.href='mailto:'+e+'?subject='+encodeURIComponent(a.dataset.subject||'Hello');
     });
-    document.querySelectorAll('.email-line').forEach(function(p){ p.textContent='✉ '+e; });
   })();
 </script>
 </body>
