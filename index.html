@@ -108,15 +108,45 @@
       .bc-name{font-size:1.45rem}
     }
     @media (prefers-reduced-motion:reduce){.bc-inner{transition:none}}
+    .stack-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+    .stack-col{padding:20px 22px;border-right:1px solid var(--line)}
+    .stack-col:last-child{border-right:none}
+    .stack-col h4{font-size:.75rem;color:var(--orange);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;font-weight:500}
+    .stack-col p{font-size:.86rem;line-height:1.75;color:var(--text)}
+    .stack-col span{white-space:nowrap}
+    .stack-col span:not(:last-child)::after{content:' ·';color:var(--orange);opacity:.7}
+    @media(max-width:900px){.stack-grid{grid-template-columns:1fr 1fr}.stack-col{border-right:none;border-bottom:1px solid var(--line)}}
+    @media(max-width:520px){.stack-grid{grid-template-columns:1fr}}
+    /* interactive bits */
+    nav ul a.active{color:var(--orange)}
+    nav ul a{position:relative}
+    nav ul a.active::after{content:'';position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--orange);border-radius:2px}
+    .burger{display:none;background:none;border:0;cursor:pointer;padding:8px;flex-direction:column;gap:5px}
+    .burger span{display:block;width:22px;height:2px;background:var(--text);transition:.25s}
+    .burger.x span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    .burger.x span:nth-child(2){opacity:0}
+    .burger.x span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin:-12px 0 28px}
+    .filters button{font:inherit;font-size:.85rem;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer;transition:.2s}
+    .filters button:hover{color:var(--text);border-color:#444}
+    .filters button.on{background:var(--orange);color:#111;border-color:var(--orange)}
+    .hide{display:none!important}
+    #work .g2,#work .g3{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+    .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+    .rv.in{opacity:1;transform:none}
+    .card:hover{transform:translateY(-3px)}
+    .rv.in.card:hover{transform:translateY(-3px)}
+    .totop{position:fixed;right:22px;bottom:22px;width:44px;height:44px;border-radius:12px;background:var(--orange);color:#111;display:grid;place-items:center;font-weight:700;font-size:1.1rem;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s;z-index:20;box-shadow:0 8px 24px rgba(255,122,26,.35)}
+    .totop.show{opacity:1;pointer-events:auto;transform:none}
+    @media(max-width:760px){
+      .burger{display:flex}
+      nav ul.menu{display:flex;position:absolute;top:60px;left:0;right:0;flex-direction:column;gap:0;background:#0f0f10;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .3s}
+      nav ul.menu.open{max-height:320px}
+      nav ul.menu li a{display:block;padding:14px 24px;font-size:1rem}
+      nav ul a.active::after{display:none}
+    }
+    @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
     .todo{outline:2px dashed #ffd400;outline-offset:4px}
-    .timeline{list-style:none;border-left:2px solid var(--line);padding-left:22px}
-    .timeline li{position:relative;margin-bottom:24px}
-    .timeline li::before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--orange)}
-    .timeline span{font-size:.78rem;color:var(--orange)}
-    .timeline b{display:block;margin:2px 0 4px}
-    .timeline p{color:var(--muted);font-size:.92rem}
-    .cert{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;padding:18px 20px}
-    .cert span{font-size:.78rem;color:var(--orange)}
 
     .contact{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
     .contact p{color:var(--muted);margin-bottom:24px}
@@ -131,7 +161,6 @@
     footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
     @media(max-width:760px){
-      nav ul{display:none}
       .about,.contact,.hero{grid-template-columns:1fr}
       .profile{max-width:320px;margin:0 auto;order:-1}
       .hero{padding-top:64px;padding-bottom:48px}
@@ -143,13 +172,13 @@
 <nav>
   <div class="wrap">
     <a href="#" class="logo">hayate<span>-san</span></a>
-    <ul>
+    <button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <ul class="menu">
+      <li><a href="#contact">Contact</a></li>
       <li><a href="#services">Services</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#stack">Stack</a></li>
-      <li><a href="#experience">Experience</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
@@ -164,7 +193,7 @@
     <a class="btn" href="#work">See my work</a>
   </div>
   </div>
-  <aside class="profile">
+  <aside class="rv profile">
     <img class="avatar" src="https://github.githubassets.com/images/mona-loading-dark.gif" alt="Hayate-san pixel avatar">
     <h3>Hayate-san</h3>
     <div class="clouds">
@@ -175,124 +204,6 @@
     </div>
   </aside>
 </header>
-
-<section id="services">
-  <div class="wrap">
-    <div class="eyebrow mono">What I do</div>
-    <h2>Services</h2>
-    <div class="grid g3">
-      <div class="card"><div class="ico">⌘</div><h3>Website development</h3><p>Business sites, booking and landing pages, and custom web portals, from design to deployment.</p></div>
-      <div class="card"><div class="ico">⛁</div><h3>Database integration</h3><p>MySQL / MariaDB design, migration, backup and recovery, and connecting your system to the data it needs.</p></div>
-      <div class="card"><div class="ico">◎</div><h3>ArcGIS / GIS programming</h3><p>Interactive maps, spatial data layers, and location-based features for web apps.</p></div>
-      <div class="card"><div class="ico">▦</div><h3>Data analytics</h3><p>Power BI dashboards, DAX measures and reports that answer real business questions.</p></div>
-      <div class="card"><div class="ico">⚙</div><h3>Bug fixing &amp; maintenance</h3><p>Keeping existing sites and systems running: fixes, upgrades (PHP, XAMPP, frameworks) and performance work.</p></div>
-      <div class="card"><div class="ico">✦</div><h3>Event freebies</h3><p>Custom-designed door gifts and freebies for concerts and events.</p></div>
-    </div>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <div class="eyebrow mono">Selected work</div>
-    <h2>Projects</h2>
-    <div class="grid g2">
-      <div class="card project">
-        <div class="ico">📸</div>
-        <h3>Event Photobooth Web App</h3>
-        <p>A browser-based photobooth built for a Grand Prix watching party. Guests choose a single shot, a 3-photo strip or a 4-photo grid, and the app outputs print-ready 4R images (1200×1800 px at 300 DPI), with strips laid out two per sheet.</p>
-        <div class="tags"><span>HTML</span><span>JavaScript</span><span>Canvas</span><span>Camera API</span></div>
-      </div>
-      <div class="card project">
-        <div class="ico">🛰</div>
-        <h3>Land Use &amp; Land Cover Change Web GIS</h3>
-        <p>My final-year project: a web-based system on ArcGIS Server that shows how land use changed over time. It uses processed Landsat 5, 7 and 8 satellite imagery, so users can compare land cover across years on an interactive map.</p>
-        <div class="tags"><span>ArcGIS Server</span><span>QGIS</span><span>Landsat imagery</span><span>Web GIS</span></div>
-      </div>
-      <div class="card project">
-        <div class="ico">🎁</div>
-        <h3>Custom Event Freebies</h3>
-        <p>Freebies and door gifts I design for concerts, fan events and celebrations, each made to match the event's theme so guests get something they want to keep.</p>
-        <div class="tags"><span>Graphic design</span><span>Concert freebies</span><span>Door gifts</span></div>
-      </div>
-    </div>
-
-    <h3 class="sub">More projects <span class="mono">· work systems are confidential, so they're described without company or client names</span></h3>
-    <div class="grid g3">
-      <div class="card mini"><div class="ico">✔</div><h3>Quality Control &amp; Non-Conformance System</h3><p>A web system for raising, tracking and closing quality issues on the production floor. Every change is recorded in a readable audit trail.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>C# / .NET</span><span>Prisma</span></div></div>
-      <div class="card mini"><div class="ico">⇄</div><h3>Approval &amp; Evaluation Workflows</h3><p>Role-based task evaluations, multi-level approvals and user acknowledgements. The interface changes based on each record's status and the user's role.</p><div class="tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>.NET APIs</span></div></div>
-      <div class="card mini"><div class="ico">⧗</div><h3>Audit-Safe Pricing &amp; Deductions</h3><p>Snapshot-based records, so historical prices, deductions and evaluations stay exactly as they were approved, even after the master data changes.</p><div class="tags"><span>Data modelling</span><span>Transactions</span><span>SQL</span></div></div>
-      <div class="card mini"><div class="ico">▤</div><h3>Internal MIS Modules</h3><p>Dynamic forms with validation, conditional fields and role-based access, built from business rules worked out with HR, operations and QA.</p><div class="tags"><span>React</span><span>Forms</span><span>RBAC</span></div></div>
-      <div class="card mini"><div class="ico">⛁</div><h3>Database Upgrade &amp; Recovery</h3><p>Moved a 30+ database MariaDB server to a newer PHP/MariaDB stack and recovered data after InnoDB corruption, without losing records.</p><div class="tags"><span>MariaDB</span><span>XAMPP</span><span>PHP 8</span></div></div>
-      <div class="card mini"><div class="ico">◎</div><h3>Utility Asset Mapping</h3><p>Led GIS programming, digitizing and data QC for a large utility-asset mapping project, plus land-cover mapping from satellite imagery.</p><div class="tags"><span>ArcMap</span><span>QGIS</span><span>Landsat</span></div></div>
-      <div class="card mini"><div class="ico">⌁</div><h3>Water Management Portal</h3><p>Built system features for a state water-management portal in Laravel.</p><div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span></div></div>
-      <div class="card mini"><div class="ico">⚡</div><h3>IoT Platform Dashboard</h3><p>Front-end components and API integration for an IoT monitoring platform, built during my R&amp;D internship.</p><div class="tags"><span>Angular</span><span>REST APIs</span></div></div>
-      <div class="card mini"><div class="ico">∿</div><h3>Neural Network from Scratch</h3><p>A personal study notebook that builds an artificial neural network class step by step.</p><div class="tags"><span>Python</span><span>Jupyter</span><span>NumPy</span></div></div>
-    </div>
-  </div>
-</section>
-
-<section id="stack">
-  <div class="wrap">
-    <div class="eyebrow mono">Tools I use</div>
-    <h2>Tech stack</h2>
-    <div class="stack-group"><h4>Front-end</h4><div class="stack">
-      <span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Next.js</span><span class="chip">Angular</span><span class="chip">Kendo UI</span><span class="chip">Canvas &amp; Camera API</span>
-    </div></div>
-    <div class="stack-group"><h4>Back-end</h4><div class="stack">
-      <span class="chip">Node.js</span><span class="chip">.NET / C#</span><span class="chip">Prisma ORM</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">REST APIs</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C++</span>
-    </div></div>
-    <div class="stack-group"><h4>Data &amp; analytics</h4><div class="stack">
-      <span class="chip">SQL</span><span class="chip">MySQL / MariaDB</span><span class="chip">PostgreSQL</span><span class="chip">Oracle</span><span class="chip">Power BI (DAX)</span><span class="chip">R / Shiny</span><span class="chip">RapidMiner</span>
-    </div></div>
-    <div class="stack-group"><h4>GIS</h4><div class="stack">
-      <span class="chip">ArcGIS Enterprise / Server</span><span class="chip">ArcMap</span><span class="chip">QGIS</span><span class="chip">ENVI</span><span class="chip">Satellite image processing</span>
-    </div></div>
-    <div class="stack-group"><h4>Tools</h4><div class="stack">
-      <span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">GitLab</span><span class="chip">Docker</span><span class="chip">XAMPP</span><span class="chip">Apache</span><span class="chip">phpMyAdmin</span><span class="chip">PowerShell</span><span class="chip">VS Code</span><span class="chip">PyCharm</span><span class="chip">DataGrip</span><span class="chip">Claude Code</span>
-    </div></div>
-  </div>
-</section>
-
-<section id="experience">
-  <div class="wrap">
-    <div class="eyebrow mono">Track record</div>
-    <h2>Experience &amp; certifications</h2>
-    <div class="grid g2">
-      <ul class="timeline">
-        <li><span class="mono">2023 – now</span><b>Full-Stack Programmer</b><p>Enterprise web apps with React, TypeScript, Node.js and .NET APIs, covering role-based workflows, approval flows, audit-safe data and production debugging.</p></li>
-        <li><span class="mono">2023</span><b>GIS Server Analyst</b><p>Supported and troubleshot ArcGIS Enterprise (Server) core technologies.</p></li>
-        <li><span class="mono">2019 – 2023</span><b>GIS-IT Executive · Lead GIS Programmer</b><p>GIS programming, asset digitizing (ArcMap, QGIS), data QC and database management, satellite image processing, and Laravel / ASP system development.</p></li>
-        <li><span class="mono">2019</span><b>Research Assistant · Developer Intern</b><p>Landsat image processing for a land-cover research system, and Angular + API work on an IoT platform.</p></li>
-        <li><span class="mono">2017 – 2018</span><b>Lab Instructor</b><p>Ran Operating Systems lab sessions for degree students.</p></li>
-      </ul>
-      <div>
-        <div class="card cert"><b>Microsoft Certified: Power BI Data Analyst Associate</b><span class="mono">PL-300</span></div>
-        <div class="card cert"><b>APU Certified Data Analyst Associate</b><span class="mono">ACDAA</span></div>
-        <div class="card cert"><b>Certified Entry-Level Python Programmer</b><span class="mono">PCEP-30-02</span></div>
-        <div class="card cert"><b>BSc Computer Science (Computer Systems), UPM</b><span class="mono">CGPA 3.65 · First-class equivalent</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <div class="eyebrow mono">About</div>
-      <h2>Persistent by default.</h2>
-      <p>I'm the kind of developer who keeps going until the thing works. When a database won't start or a bug won't die, I dig in instead of giving up.</p>
-      <p>I'm a quiet, focused worker who prefers clear briefs and solid results to a lot of noise. By day I work in an in-house MIS team; after hours and on weekends I take on freelance projects around Johor.</p>
-      <p class="mono" style="color:var(--orange);font-size:.9rem">// also: a certified maniac for the colour orange 🍊</p>
-    </div>
-    <ul class="facts">
-      <li><span>Based in</span><span>Johor, Malaysia</span></li>
-      <li><span>Experience</span><span>7 years (since 2019)</span></li>
-      <li><span>Education</span><span>BSc Computer Science, UPM (2019)</span></li>
-      <li><span>Meetups</span><span>After office hours &amp; weekends</span></li>
-      <li><span>Languages</span><span>Malay, English</span></li>
-    </ul>
-  </div>
-</section>
 
 <section id="contact">
   <div class="wrap contact">
@@ -310,7 +221,7 @@
         <a href="https://www.youtube.com/channel/UCbw15TYu2aIJEKMvAtoZxUA" target="_blank" rel="noopener">YouTube</a>
       </div>
     </div>
-    <div class="bc-wrap">
+    <div class="rv bc-wrap">
       <div class="bcard" tabindex="0" aria-label="Business card. Hover or tap to flip.">
         <div class="bc-inner">
           <div class="bc-face bc-front">
@@ -349,6 +260,105 @@
   </div>
 </section>
 
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow mono">What I do</div>
+    <h2>Services</h2>
+    <div class="grid g3">
+      <div class="rv card"><div class="ico">⌘</div><h3>Website development</h3><p>Business sites, booking and landing pages, and custom web portals, from design to deployment.</p></div>
+      <div class="rv card"><div class="ico">⛁</div><h3>Database integration</h3><p>MySQL / MariaDB design, migration, backup and recovery, and connecting your system to the data it needs.</p></div>
+      <div class="rv card"><div class="ico">◎</div><h3>ArcGIS / GIS programming</h3><p>Interactive maps, spatial data layers, and location-based features for web apps.</p></div>
+      <div class="rv card"><div class="ico">▦</div><h3>Data analytics</h3><p>Power BI dashboards, DAX measures and reports that answer real business questions.</p></div>
+      <div class="rv card"><div class="ico">⚙</div><h3>Bug fixing &amp; maintenance</h3><p>Keeping existing sites and systems running: fixes, upgrades (PHP, XAMPP, frameworks) and performance work.</p></div>
+      <div class="rv card"><div class="ico">✦</div><h3>Event freebies</h3><p>Custom-designed door gifts and freebies for concerts and events.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow mono">Selected work</div>
+    <h2>Projects</h2>
+    <div class="filters" role="tablist" aria-label="Filter projects">
+      <button class="on" data-f="all">All</button>
+      <button data-f="web">Web &amp; systems</button>
+      <button data-f="gis">GIS &amp; maps</button>
+      <button data-f="data">Data</button>
+      <button data-f="design">Design</button>
+    </div>
+    <div class="grid g2">
+      <div class="rv card project" data-cat="web design">
+        <div class="ico">📸</div>
+        <h3>Event Photobooth Web App</h3>
+        <p>A browser-based photobooth built for a Grand Prix watching party. Guests choose a single shot, a 3-photo strip or a 4-photo grid, and the app outputs print-ready 4R images (1200×1800 px at 300 DPI), with strips laid out two per sheet.</p>
+        <div class="tags"><span>HTML</span><span>JavaScript</span><span>Canvas</span><span>Camera API</span></div>
+      </div>
+      <div class="rv card project" data-cat="gis">
+        <div class="ico">🛰</div>
+        <h3>Land Use &amp; Land Cover Change Web GIS</h3>
+        <p>My final-year project: a web-based system on ArcGIS Server that shows how land use changed over time. It uses processed Landsat 5, 7 and 8 satellite imagery, so users can compare land cover across years on an interactive map.</p>
+        <div class="tags"><span>ArcGIS Server</span><span>QGIS</span><span>Landsat imagery</span><span>Web GIS</span></div>
+      </div>
+      <div class="rv card project" data-cat="design">
+        <div class="ico">🎁</div>
+        <h3>Custom Event Freebies</h3>
+        <p>Freebies and door gifts I design for concerts, fan events and celebrations, each made to match the event's theme so guests get something they want to keep.</p>
+        <div class="tags"><span>Graphic design</span><span>Concert freebies</span><span>Door gifts</span></div>
+      </div>
+    </div>
+
+    <h3 class="sub">More projects <span class="mono">· work systems are confidential, so they're described without company or client names</span></h3>
+    <div class="grid g3">
+      <div class="rv card mini" data-cat="web"><div class="ico">✔</div><h3>Quality Control &amp; Non-Conformance System</h3><p>A web system for raising, tracking and closing quality issues on the production floor. Every change is recorded in a readable audit trail.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>C# / .NET</span><span>Prisma</span></div></div>
+      <div class="rv card mini" data-cat="web"><div class="ico">⇄</div><h3>Approval &amp; Evaluation Workflows</h3><p>Role-based task evaluations, multi-level approvals and user acknowledgements. The interface changes based on each record's status and the user's role.</p><div class="tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>.NET APIs</span></div></div>
+      <div class="rv card mini" data-cat="data web"><div class="ico">⧗</div><h3>Audit-Safe Pricing &amp; Deductions</h3><p>Snapshot-based records, so historical prices, deductions and evaluations stay exactly as they were approved, even after the master data changes.</p><div class="tags"><span>Data modelling</span><span>Transactions</span><span>SQL</span></div></div>
+      <div class="rv card mini" data-cat="web"><div class="ico">▤</div><h3>Internal MIS Modules</h3><p>Dynamic forms with validation, conditional fields and role-based access, built from business rules worked out with HR, operations and QA.</p><div class="tags"><span>React</span><span>Forms</span><span>RBAC</span></div></div>
+      <div class="rv card mini" data-cat="data"><div class="ico">⛁</div><h3>Database Upgrade &amp; Recovery</h3><p>Moved a 30+ database MariaDB server to a newer PHP/MariaDB stack and recovered data after InnoDB corruption, without losing records.</p><div class="tags"><span>MariaDB</span><span>XAMPP</span><span>PHP 8</span></div></div>
+      <div class="rv card mini" data-cat="gis"><div class="ico">◎</div><h3>Utility Asset Mapping</h3><p>Led GIS programming, digitizing and data QC for a large utility-asset mapping project, plus land-cover mapping from satellite imagery.</p><div class="tags"><span>ArcMap</span><span>QGIS</span><span>Landsat</span></div></div>
+      <div class="rv card mini" data-cat="web"><div class="ico">⌁</div><h3>Water Management Portal</h3><p>Built system features for a state water-management portal in Laravel.</p><div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span></div></div>
+      <div class="rv card mini" data-cat="web"><div class="ico">⚡</div><h3>IoT Platform Dashboard</h3><p>Front-end components and API integration for an IoT monitoring platform, built during my R&amp;D internship.</p><div class="tags"><span>Angular</span><span>REST APIs</span></div></div>
+      <div class="rv card mini" data-cat="data"><div class="ico">∿</div><h3>Neural Network from Scratch</h3><p>A personal study notebook that builds an artificial neural network class step by step.</p><div class="tags"><span>Python</span><span>Jupyter</span><span>NumPy</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow mono">Tools I use</div>
+    <h2>Tech stack</h2>
+    <div class="stack-grid">
+      <div class="rv stack-col"><h4>Front-end</h4><p><span>React</span> <span>Next.js</span> <span>Angular</span> <span>TypeScript</span> <span>JavaScript</span> <span>HTML &amp; CSS</span> <span>Kendo UI</span> <span>Canvas &amp; Camera API</span></p></div>
+      <div class="rv stack-col"><h4>Back-end</h4><p><span>Node.js</span> <span>.NET / C#</span> <span>Prisma ORM</span> <span>PHP</span> <span>Laravel</span> <span>REST APIs</span> <span>Python</span> <span>Java</span> <span>C++</span></p></div>
+      <div class="rv stack-col"><h4>Data</h4><p><span>SQL</span> <span>MySQL / MariaDB</span> <span>PostgreSQL</span> <span>Oracle</span> <span>Power BI (DAX)</span> <span>R / Shiny</span> <span>RapidMiner</span></p></div>
+      <div class="rv stack-col"><h4>GIS</h4><p><span>ArcGIS Enterprise</span> <span>ArcMap</span> <span>QGIS</span> <span>ENVI</span> <span>Satellite imagery</span></p></div>
+      <div class="rv stack-col"><h4>Tools</h4><p><span>Git</span> <span>GitHub</span> <span>GitLab</span> <span>Docker</span> <span>XAMPP</span> <span>Apache</span> <span>phpMyAdmin</span> <span>PowerShell</span> <span>VS Code</span> <span>PyCharm</span> <span>DataGrip</span> <span>Claude Code</span></p></div>
+    </div>
+  </div>
+</section>
+
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow mono">About</div>
+      <h2>Persistent by default.</h2>
+      <p>I'm the kind of developer who keeps going until the thing works. When a database won't start or a bug won't die, I dig in instead of giving up.</p>
+      <p>I'm a quiet, focused worker who prefers clear briefs and solid results to a lot of noise. By day I work in an in-house MIS team; after hours and on weekends I take on freelance projects around Johor.</p>
+      <p class="mono" style="color:var(--orange);font-size:.9rem">// also: a certified maniac for the colour orange 🍊</p>
+    </div>
+    <ul class="facts">
+      <li><span>Based in</span><span>Johor, Malaysia</span></li>
+      <li><span>Experience</span><span>7 years (since 2019)</span></li>
+      <li><span>Education</span><span>BSc Computer Science, UPM (2019)</span></li>
+      <li><span>Meetups</span><span>After office hours &amp; weekends</span></li>
+      <li><span>Languages</span><span>Malay, English</span></li>
+    </ul>
+  </div>
+</section>
+
+
+<a href="#" class="totop" aria-label="Back to top">↑</a>
+
 <footer>
   <div class="wrap">
     <span>© <span id="y"></span> Nurul Hayat · hayate-san</span>
@@ -359,6 +369,30 @@
 <script>
   document.getElementById('y').textContent=new Date().getFullYear();
   document.querySelectorAll('.bcard').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('flip')});});
+
+  // mobile menu
+  var burger=document.querySelector('.burger'), menu=document.querySelector('nav ul.menu');
+  burger.addEventListener('click',function(){var o=menu.classList.toggle('open');burger.classList.toggle('x',o);burger.setAttribute('aria-expanded',o)});
+  menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');burger.classList.remove('x');burger.setAttribute('aria-expanded',false)})});
+  // project filter
+  var btns=document.querySelectorAll('.filters button'), items=document.querySelectorAll('[data-cat]');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    btns.forEach(function(x){x.classList.remove('on')}); b.classList.add('on');
+    var f=b.dataset.f;
+    items.forEach(function(it){it.classList.toggle('hide',f!=='all'&&it.dataset.cat.split(' ').indexOf(f)<0)});
+    document.querySelectorAll('#work .sub').forEach(function(h){var g=h.nextElementSibling;h.classList.toggle('hide',!g.querySelector('[data-cat]:not(.hide)'))});
+  })});
+  // reveal on scroll + active nav
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+    document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+    var links={}; document.querySelectorAll('nav ul a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){Object.values(links).forEach(function(a){a.classList.remove('active')}); if(links[e.target.id])links[e.target.id].classList.add('active')}})},{rootMargin:'-45% 0px -50% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(sec){so.observe(sec)});
+  } else { document.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}) }
+  // back to top
+  var tt=document.querySelector('.totop');
+  window.addEventListener('scroll',function(){tt.classList.toggle('show',window.scrollY>700)},{passive:true});
   // Email is assembled in the browser so simple spam bots can't scrape it from the HTML.
   (function(){
     var u='nurulhayathamdan', d='gmail'+'.'+'com', e=u+'@'+d;
