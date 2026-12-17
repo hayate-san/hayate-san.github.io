@@ -1,167 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Nurul Hayat Portfolio</title>
-  <link rel="icon" type="image/x-icon" href="https://github.com//fluidicon.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <title>Nurul Hayat — Full-Stack Developer, Johor</title>
+  <meta name="description" content="Nurul Hayat (hayate-san) — freelance full-stack developer in Johor. Websites, systems, GIS and data analytics.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff7a1a'/><text x='50' y='68' font-size='56' text-anchor='middle' font-family='Arial' font-weight='700' fill='%23111'>H</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0f10; --panel:#18181b; --line:#2a2a2e; --text:#f1efe9; --muted:#a3a3a8;
+      --orange:#ff7a1a; --orange-soft:rgba(255,122,26,.12);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:'Space Grotesk',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+    .mono{font-family:'JetBrains Mono',monospace}
+
+    /* nav */
+    nav{position:sticky;top:0;z-index:10;background:rgba(15,15,16,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+    nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+    .logo{font-weight:700;letter-spacing:.5px}
+    .logo span{color:var(--orange)}
+    nav ul{display:flex;gap:24px;list-style:none;font-size:.92rem;color:var(--muted)}
+    nav ul a:hover{color:var(--orange)}
+
+    /* hero */
+    .hero{padding-top:96px;padding-bottom:72px}
+    .hero{display:grid;grid-template-columns:1fr 300px;gap:48px;align-items:center}
+    .profile{background:#fff;border-radius:20px;padding:28px 18px 20px;text-align:center;color:#1d1d1f;box-shadow:0 0 0 4px var(--orange),0 20px 50px rgba(255,122,26,.18)}
+    .profile .avatar{width:150px;image-rendering:pixelated}
+    .profile h3{font-size:1.35rem;margin:10px 0 12px}
+    .clouds{display:flex;justify-content:center;gap:2px}
+    .clouds img{width:62px;transition:transform .2s}
+    .clouds a:hover img{transform:translateY(-4px) scale(1.08)}
+    .tag{display:inline-block;font-size:.8rem;color:var(--orange);border:1px solid var(--orange);border-radius:99px;padding:4px 12px;margin-bottom:24px}
+    .hero h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.05;font-weight:700;max-width:820px}
+    .hero h1 em{font-style:normal;color:var(--orange)}
+    .hero p{color:var(--muted);font-size:1.15rem;max-width:620px;margin:24px 0 36px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{padding:12px 22px;border-radius:10px;font-weight:500;border:1px solid var(--line);transition:.2s}
+    .btn.primary{background:var(--orange);color:#111;border-color:var(--orange)}
+    .btn.primary:hover{filter:brightness(1.1)}
+    .btn:not(.primary):hover{border-color:var(--orange);color:var(--orange)}
+
+    section{padding:72px 0;border-top:1px solid var(--line)}
+    .eyebrow{font-size:.8rem;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+    h2{font-size:2rem;margin-bottom:32px}
+
+    .grid{display:grid;gap:18px}
+    .g3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+    .g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:24px;transition:.2s}
+    .card:hover{border-color:var(--orange)}
+    .card .ico{width:40px;height:40px;border-radius:10px;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;font-size:1.2rem;margin-bottom:14px}
+    .card h3{font-size:1.1rem;margin-bottom:6px}
+    .card p{color:var(--muted);font-size:.95rem}
+
+    .about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+    .about p{color:var(--muted);margin-bottom:16px}
+    .facts{list-style:none}
+    .facts li{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding:10px 0;font-size:.95rem}
+    .facts li span:first-child{color:var(--muted)}
+
+    .stack{display:flex;flex-wrap:wrap;gap:10px}
+    .chip{font-size:.85rem;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel)}
+    .stack-group{margin-bottom:24px}
+    .stack-group h4{font-size:.85rem;color:var(--muted);margin-bottom:10px;font-weight:500}
+
+    .project{display:flex;flex-direction:column}
+    .thumb{aspect-ratio:16/9;border-radius:10px;margin-bottom:18px;background:linear-gradient(135deg,#ff7a1a33,#18181b);display:grid;place-items:center;color:var(--orange);font-size:.8rem;border:1px dashed #ff7a1a55}
+    .project .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+    .project .tags span{font-size:.72rem;color:var(--orange);background:var(--orange-soft);padding:3px 9px;border-radius:6px}
+    .sub{font-size:1.1rem;margin:48px 0 18px}
+    .sub span{font-size:.75rem;color:var(--muted);font-weight:400}
+    .mini h3{font-size:1rem}
+    .mini .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+    .mini .tags span{font-size:.7rem;color:var(--orange);background:var(--orange-soft);padding:3px 8px;border-radius:6px}
+    .todo{outline:2px dashed #ffd400;outline-offset:4px}
+    .timeline{list-style:none;border-left:2px solid var(--line);padding-left:22px}
+    .timeline li{position:relative;margin-bottom:24px}
+    .timeline li::before{content:'';position:absolute;left:-29px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+    .timeline span{font-size:.78rem;color:var(--orange)}
+    .timeline b{display:block;margin:2px 0 4px}
+    .timeline p{color:var(--muted);font-size:.92rem}
+    .cert{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;padding:18px 20px}
+    .cert span{font-size:.78rem;color:var(--orange)}
+
+    .contact{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+    .contact p{color:var(--muted);margin-bottom:24px}
+    .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .socials a{font-size:.88rem;padding:8px 14px;border:1px solid var(--line);border-radius:8px}
+    .socials a:hover{border-color:var(--orange);color:var(--orange)}
+    .qr{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+    .qr img{width:180px;height:180px;border-radius:8px;background:#fff;padding:6px}
+    .qr p{font-size:.85rem;color:var(--muted);margin-top:10px}
+
+    footer{padding:32px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+    footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+    @media(max-width:760px){
+      nav ul{display:none}
+      .about,.contact,.hero{grid-template-columns:1fr}
+      .profile{max-width:320px;margin:0 auto;order:-1}
+      .hero{padding-top:64px;padding-bottom:48px}
+    }
+  </style>
 </head>
 <body>
 
-<section style="background-color: #D3D3D3;">
-  <div class="container py-5">
-    <div class="row">
-      <div class="col">
-        <nav aria-label="breadcrumb" class="bg-light rounded-3 p-3 mb-4">
-          <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="https://github.com/hayate-san">Home</a></li>
-            <li class="breadcrumb-item"><a href="https://github.com/hayate-san?tab=repositories">Project</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Portfolio</li>
-          </ol>
-        </nav>
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">hayate<span>-san</span></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-text">
+  <div class="tag mono">● Available for freelance · Johor</div>
+  <h1>Hi, I'm Nurul Hayat. I build <em>websites, systems</em> and <em>data tools</em> that actually get used.</h1>
+  <p>Full-stack developer with 6+ years across web systems, GIS and data. First-class Computer Science graduate from UPM and Microsoft-certified Power BI Data Analyst. I build web portals, connect databases, map things with ArcGIS, and turn messy data into dashboards.</p>
+  <div class="btns">
+    <a class="btn primary" href="#contact">Let's talk</a>
+    <a class="btn" href="#work">See my work</a>
+  </div>
+  </div>
+  <aside class="profile">
+    <img class="avatar" src="https://github.githubassets.com/images/mona-loading-dark.gif" alt="Hayate-san pixel avatar">
+    <h3>Hayate-san</h3>
+    <div class="clouds">
+      <a href="https://github.com/hayate-san" target="_blank" rel="noopener" title="GitHub"><img src="https://img.icons8.com/clouds/75/000000/github.png" alt="GitHub"></a>
+      <a href="https://discord.com/channels/698395318542270465" target="_blank" rel="noopener" title="Discord"><img src="https://img.icons8.com/clouds/75/000000/discord.png" alt="Discord"></a>
+      <a href="https://www.youtube.com/channel/UCbw15TYu2aIJEKMvAtoZxUA" target="_blank" rel="noopener" title="YouTube"><img src="https://img.icons8.com/clouds/75/000000/youtube.png" alt="YouTube"></a>
+      <a href="https://my.linkedin.com/in/nurul-hayat-995233110/" target="_blank" rel="noopener" title="LinkedIn"><img src="https://img.icons8.com/clouds/75/000000/linkedin.png" alt="LinkedIn"></a>
+    </div>
+  </aside>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow mono">What I do</div>
+    <h2>Services</h2>
+    <div class="grid g3">
+      <div class="card"><div class="ico">⌘</div><h3>Website development</h3><p>Business sites, booking and landing pages, and custom web portals, from design to deployment.</p></div>
+      <div class="card"><div class="ico">⛁</div><h3>Database integration</h3><p>MySQL / MariaDB design, migration, backup and recovery, and connecting your system to the data it needs.</p></div>
+      <div class="card"><div class="ico">◎</div><h3>ArcGIS / GIS programming</h3><p>Interactive maps, spatial data layers, and location-based features for web apps.</p></div>
+      <div class="card"><div class="ico">▦</div><h3>Data analytics</h3><p>Power BI dashboards, DAX measures and reports that answer real business questions.</p></div>
+      <div class="card"><div class="ico">⚙</div><h3>Bug fixing &amp; maintenance</h3><p>Keeping existing sites and systems running: fixes, upgrades (PHP, XAMPP, frameworks) and performance work.</p></div>
+      <div class="card"><div class="ico">✦</div><h3>Event freebies</h3><p>Custom-designed door gifts and freebies for concerts and events.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="eyebrow mono">Selected work</div>
+    <h2>Projects</h2>
+    <div class="grid g2">
+      <div class="card project">
+        <div class="thumb mono">[ screenshot goes here ]</div>
+        <h3>Event Photobooth Web App</h3>
+        <p>A browser-based photobooth built for a Grand Prix watching party. Guests choose a single shot, a 3-photo strip or a 4-photo grid, and the app outputs print-ready 4R images (1200×1800 px at 300 DPI), with strips laid out two per sheet.</p>
+        <div class="tags"><span>HTML</span><span>JavaScript</span><span>Canvas</span><span>Camera API</span></div>
+      </div>
+      <div class="card project">
+        <div class="thumb mono">[ screenshot goes here ]</div>
+        <h3>Land Use &amp; Land Cover Change Web GIS</h3>
+        <p>My final-year project: a web-based system on ArcGIS Server that shows how land use changed over time. It uses processed Landsat 5, 7 and 8 satellite imagery, so users can compare land cover across years on an interactive map.</p>
+        <div class="tags"><span>ArcGIS Server</span><span>QGIS</span><span>Landsat imagery</span><span>Web GIS</span></div>
       </div>
     </div>
-    
 
-    <div class="row">
-      <div class="col-lg-4">
-        <div class="card mb-4">
-          <div class="card-body text-center">
-            <img src="https://github.githubassets.com/images/mona-loading-dark.gif" style="width: 150px;">
-            <h5 class="my-3">Hayate-san</h5>
-			<p align="center">
-			  <a href="https://hayate-san.github.io"><img src="https://img.icons8.com/clouds/75/000000/github.png"/></a>
-			  <a href="https://discord.com/channels/698395318542270465"/><img src="https://img.icons8.com/clouds/75/000000/discord.png"></a>
-			  <a href="https://www.youtube.com/channel/UCbw15TYu2aIJEKMvAtoZxUA"><img src="https://img.icons8.com/clouds/75/000000/youtube.png"></a>
-			  <a href="https://my.linkedin.com/in/nurul-hayat-995233110/"><img src="https://img.icons8.com/clouds/75/000000/linkedin.png"></a>
-            </p>
-            <p align="center" <br>
-		     <h6>📄 Need my resume? Scan the QR code to download it!</h6><br>
-              <img src="https://raw.githubusercontent.com/hayate-san/hayate-san.github.io/main/Assets/PreviewOrDownloadCV.png" alt="qr" 
-                 width="200" height="200">
-            </p>
-            
-          </div>
-        </div>
-        
-        <div class="card mb-4 mb-lg-0">
-          <div class="card-body p-0">
-  			 <div class="card-header">Quote</div>
-			 <div class="card-body">
-    			<blockquote class="blockquote mb-0">
-      				<p>"I may not have it all figured out, but I'll keep trying my best and never give up on my dreams."</p>
-      				<footer class="blockquote-footer">Uzumaki Naruto</footer>
-    			</blockquote>
-  			 </div>
-		  </div>  
-        </div>
-       </div>
-      
-      <div class="col-lg-8">
-        <div class="card mb-4">
-          <div class="card-body">
-            <div class="row">
-              <div class="col-sm-3">
-                <p class="mb-0">Background</p>
-              </div>
-              <div class="col-sm-9">
-                <p class="text-muted mb-0">Graduator of University Putra Malaysia (2019)<br>
-                    Bachelor of Computer Science specifically in System Computer</p>
-              </div>
-            </div>
-            <hr>
-            <div class="row">
-              <div class="col-sm-3">
-                <p class="mb-0">About Me</p>
-              </div>
-              <div class="col-sm-9">
-                <p class="text-muted mb-0">I embody persistence and determination, even if others may sometimes label me as an "idiot" due to my unwavering pursuit of my goals. I always striving to give my best effort in every aspect of my life. Simultaneously, I fully embrace my introverted nature. I find comfort in solitude and often reserving myself for moments of self-reflection. While I may not be the most socially outgoing person, I deeply value the power of self-discovery and find inspiration from within.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-        
-        <div class="row">
-          <div class="col-md-6">
-            <div class="card mb-4 mb-md-0">
-              <div class="card-body">
-                <p class="mb-4"><span class="text-primary font-italic me-1">Skills</p>
-                
-                <p class="mb-1" style="font-size: .77rem;">System/Portal Web Development</p>
-                <div class="progress rounded" style="height: 5px;">
-                  <div class="progress-bar" role="progressbar" style="width: 100%" aria-valuenow="95"
-                    aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                
-				<p class="mt-4 mb-1" style="font-size: .77rem;">Database Management</p>
-                <div class="progress rounded mb-2" style="height: 5px;">
-                  <div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95"
-                    aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                
-                
-                <p class="mt-4 mb-1" style="font-size: .77rem;">API Fetching</p>
-                <div class="progress rounded mb-2" style="height: 5px;">
-                  <div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="85"
-                    aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                
-                <p class="mt-4 mb-1" style="font-size: .77rem;"> Data Analystics and Big Data Processing </p>
-                <div class="progress rounded mb-2" style="height: 5px;">
-                  <div class="progress-bar" role="progressbar" style="width: 75%" aria-valuenow="65"
-                    aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-                
-                 <p class="mt-4 mb-1" style="font-size: .77rem;"> Visual Analytics Processing </p>
-                <div class="progress rounded mb-2" style="height: 5px;">
-                  <div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="80"
-                    aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
+    <h3 class="sub">More projects <span class="mono">· work systems are confidential, so they're described without company or client names</span></h3>
+    <div class="grid g3">
+      <div class="card mini"><div class="ico">✔</div><h3>Quality Control &amp; Non-Conformance System</h3><p>A web system for raising, tracking and closing quality issues on the production floor. Every change is recorded in a readable audit trail.</p><div class="tags"><span>Next.js</span><span>TypeScript</span><span>C# / .NET</span><span>Prisma</span></div></div>
+      <div class="card mini"><div class="ico">⇄</div><h3>Approval &amp; Evaluation Workflows</h3><p>Role-based task evaluations, multi-level approvals and user acknowledgements. The interface changes based on each record's status and the user's role.</p><div class="tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>.NET APIs</span></div></div>
+      <div class="card mini"><div class="ico">⧗</div><h3>Audit-Safe Pricing &amp; Deductions</h3><p>Snapshot-based records, so historical prices, deductions and evaluations stay exactly as they were approved, even after the master data changes.</p><div class="tags"><span>Data modelling</span><span>Transactions</span><span>SQL</span></div></div>
+      <div class="card mini"><div class="ico">▤</div><h3>Internal MIS Modules</h3><p>Dynamic forms with validation, conditional fields and role-based access, built from business rules worked out with HR, operations and QA.</p><div class="tags"><span>React</span><span>Forms</span><span>RBAC</span></div></div>
+      <div class="card mini"><div class="ico">⛁</div><h3>Database Upgrade &amp; Recovery</h3><p>Moved a 30+ database MariaDB server to a newer PHP/MariaDB stack and recovered data after InnoDB corruption, without losing records.</p><div class="tags"><span>MariaDB</span><span>XAMPP</span><span>PHP 8</span></div></div>
+      <div class="card mini"><div class="ico">◎</div><h3>Utility Asset Mapping</h3><p>Led GIS programming, digitizing and data QC for a large utility-asset mapping project, plus land-cover mapping from satellite imagery.</p><div class="tags"><span>ArcMap</span><span>QGIS</span><span>Landsat</span></div></div>
+      <div class="card mini"><div class="ico">⌁</div><h3>Water Management Portal</h3><p>Built system features for a state water-management portal in Laravel.</p><div class="tags"><span>Laravel</span><span>PHP</span><span>MySQL</span></div></div>
+      <div class="card mini"><div class="ico">⚡</div><h3>IoT Platform Dashboard</h3><p>Front-end components and API integration for an IoT monitoring platform, built during my R&amp;D internship.</p><div class="tags"><span>Angular</span><span>REST APIs</span></div></div>
+      <div class="card mini"><div class="ico">∿</div><h3>Neural Network from Scratch</h3><p>A personal study notebook that builds an artificial neural network class step by step.</p><div class="tags"><span>Python</span><span>Jupyter</span><span>NumPy</span></div></div>
+    </div>
+  </div>
+</section>
 
+<section id="stack">
+  <div class="wrap">
+    <div class="eyebrow mono">Tools I use</div>
+    <h2>Tech stack</h2>
+    <div class="stack-group"><h4>Front-end</h4><div class="stack">
+      <span class="chip">HTML &amp; CSS</span><span class="chip">JavaScript</span><span class="chip">TypeScript</span><span class="chip">React</span><span class="chip">Angular</span><span class="chip">Kendo UI</span>
+    </div></div>
+    <div class="stack-group"><h4>Back-end</h4><div class="stack">
+      <span class="chip">Node.js</span><span class="chip">.NET / C#</span><span class="chip">PHP</span><span class="chip">Laravel</span><span class="chip">REST APIs</span><span class="chip">Java</span><span class="chip">Python</span><span class="chip">C++</span>
+    </div></div>
+    <div class="stack-group"><h4>Data &amp; analytics</h4><div class="stack">
+      <span class="chip">SQL</span><span class="chip">MySQL / MariaDB</span><span class="chip">PostgreSQL</span><span class="chip">Oracle</span><span class="chip">Power BI (DAX)</span><span class="chip">R / Shiny</span><span class="chip">RapidMiner</span>
+    </div></div>
+    <div class="stack-group"><h4>GIS</h4><div class="stack">
+      <span class="chip">ArcGIS Enterprise / Server</span><span class="chip">ArcMap</span><span class="chip">QGIS</span><span class="chip">ENVI</span><span class="chip">Satellite image processing</span>
+    </div></div>
+    <div class="stack-group"><h4>Tools</h4><div class="stack">
+      <span class="chip">Git</span><span class="chip">Docker</span><span class="chip">XAMPP</span><span class="chip">VS Code</span><span class="chip">PyCharm</span><span class="chip">DataGrip</span>
+    </div></div>
+  </div>
+</section>
 
-                <p class="mt-4 mb-1" style="font-size: .77rem;">Ui/Ux Design</p>
-                <div class="progress rounded mb-2" style="height: 5px;">
-                  <div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90"
-                    aria-valuemin="0" aria-valuemax="100"></div>
-                </div>
-
-                
-              </div>
-            </div>
-          </div>
-          
-          
-          <div class="col-md-6">
-            <div class="card mb-4 mb-md-0">
-              <div class="card-body">
-                  <p class="mb-4"><span class="text-primary font-italic me-1">Technical Skills </p>
-                	<li>HTML & CSS</li>
-                	<li>Kendo UI</li>
-			<li>C++</li>
-		      	<li>ReactJS</li>
-                	<li>JAVA</li>
-                	<li>Python</li>
-                	<li>SQL</li>    
-                	<li>MySQL</li>   
-                        <li>PHP</li> 
-		      	<li>NodeJS</li>
-                        <li>Laravel Framework</li>
-                	<li>Angular Framework</li>  
-                    	<li>Power BI (DAX)</li> 
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+<section id="experience">
+  <div class="wrap">
+    <div class="eyebrow mono">Track record</div>
+    <h2>Experience &amp; certifications</h2>
+    <div class="grid g2">
+      <ul class="timeline">
+        <li><span class="mono">2023 – now</span><b>Full-Stack Programmer</b><p>Enterprise web apps with React, TypeScript, Node.js and .NET APIs, covering role-based workflows, approval flows, audit-safe data and production debugging.</p></li>
+        <li><span class="mono">2023</span><b>GIS Server Analyst</b><p>Supported and troubleshot ArcGIS Enterprise (Server) core technologies.</p></li>
+        <li><span class="mono">2019 – 2023</span><b>GIS-IT Executive · Lead GIS Programmer</b><p>GIS programming, asset digitizing (ArcMap, QGIS), data QC and database management, satellite image processing, and Laravel / ASP system development.</p></li>
+        <li><span class="mono">2019</span><b>Research Assistant · Developer Intern</b><p>Landsat image processing for a land-cover research system, and Angular + API work on an IoT platform.</p></li>
+        <li><span class="mono">2017 – 2018</span><b>Lab Instructor</b><p>Ran Operating Systems lab sessions for degree students.</p></li>
+      </ul>
+      <div>
+        <div class="card cert"><b>Microsoft Certified: Power BI Data Analyst Associate</b><span class="mono">PL-300</span></div>
+        <div class="card cert"><b>APU Certified Data Analyst Associate</b><span class="mono">ACDAA</span></div>
+        <div class="card cert"><b>Certified Entry-Level Python Programmer</b><span class="mono">PCEP-30-02</span></div>
+        <div class="card cert"><b>BSc Computer Science (Computer Systems), UPM</b><span class="mono">CGPA 3.65 · First-class equivalent</span></div>
       </div>
     </div>
   </div>
-</section> 
+</section>
 
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow mono">About</div>
+      <h2>Persistent by default.</h2>
+      <p>I'm the kind of developer who keeps going until the thing works. When a database won't start or a bug won't die, I dig in instead of giving up.</p>
+      <p>I'm a quiet, focused worker who prefers clear briefs and solid results to a lot of noise. By day I work in an in-house MIS team; after hours and on weekends I take on freelance projects around Johor.</p>
+      <p class="mono" style="color:var(--orange);font-size:.9rem">// also: a certified maniac for the colour orange 🍊</p>
+    </div>
+    <ul class="facts">
+      <li><span>Based in</span><span>Johor, Malaysia</span></li>
+      <li><span>Experience</span><span>6+ years (since 2019)</span></li>
+      <li><span>Education</span><span>BSc Computer Science, UPM (2019)</span></li>
+      <li><span>Meetups</span><span>After office hours &amp; weekends</span></li>
+      <li><span>Languages</span><span>Malay, English</span></li>
+    </ul>
+  </div>
+</section>
 
+<section id="contact">
+  <div class="wrap contact">
+    <div>
+      <div class="eyebrow mono">Contact</div>
+      <h2>Got a project? Let's build it.</h2>
+      <p>Tell me what you need, whether it's a new website, a fix for an old one, or a dashboard for your data. Email me and I'll reply with a quote and a timeline.</p>
+      <div class="btns">
+        <a class="btn primary js-mail" data-subject="Project enquiry" href="#contact">Email me</a>
+      </div>
+      <p class="mono email-line" style="margin:16px 0 0;font-size:.9rem"></p>
+      <div class="socials">
+        <a href="https://my.linkedin.com/in/nurul-hayat-995233110/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://github.com/hayate-san" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://gitlab.com/hayate-san" target="_blank" rel="noopener">GitLab</a>
+        <a href="https://www.youtube.com/channel/UCbw15TYu2aIJEKMvAtoZxUA" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div class="qr">
+      <div class="ico" style="margin:0 auto 12px;width:56px;height:56px;border-radius:14px;background:var(--orange-soft);color:var(--orange);display:grid;place-items:center;font-size:1.6rem">📄</div>
+      <b>Need my full CV?</b>
+      <p>For privacy, I share it on request. Email me and I'll send it over.</p>
+      <a class="btn js-mail" data-subject="CV request" href="#contact" style="display:inline-block;margin-top:14px">Request CV</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Nurul Hayat · hayate-san</span>
+    <span class="mono">built by hand · hosted on GitHub Pages</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('y').textContent=new Date().getFullYear();
+  // Email is assembled in the browser so simple spam bots can't scrape it from the HTML.
+  (function(){
+    var u='nurulhayathamdan', d='gmail'+'.'+'com', e=u+'@'+d;
+    document.querySelectorAll('.js-mail').forEach(function(a){
+      a.href='mailto:'+e+'?subject='+encodeURIComponent(a.dataset.subject||'Hello');
+    });
+    document.querySelectorAll('.email-line').forEach(function(p){ p.textContent='✉ '+e; });
+  })();
+</script>
 </body>
 </html>
-
-
